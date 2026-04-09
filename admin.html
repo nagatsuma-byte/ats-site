@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>管理画面 | SAMPLESTAFF ATS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <span class="logo-text">SAMPLE<span class="logo-accent">STAFF</span></span>
+      <span class="logo-sub">管理画面</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" data-page="dashboard">
+        <span class="material-icons">dashboard</span>
+        <span>ダッシュボード</span>
+      </a>
+      <a href="#" class="nav-item" data-page="jobs">
+        <span class="material-icons">work</span>
+        <span>求人管理</span>
+      </a>
+      <a href="#" class="nav-item" data-page="applicants">
+        <span class="material-icons">people</span>
+        <span>応募者管理</span>
+      </a>
+      <a href="#" class="nav-item" data-page="settings">
+        <span class="material-icons">settings</span>
+        <span>設定</span>
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="user-avatar">管</div>
+        <div>
+          <p class="user-name">管理者</p>
+          <p class="user-role">admin@samplestaff.co.jp</p>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Mobile Header -->
+  <header class="mobile-header" id="mobileHeader">
+    <button class="menu-btn" id="menuBtn">
+      <span class="material-icons">menu</span>
+    </button>
+    <span class="logo-text">SAMPLE<span class="logo-accent">STAFF</span></span>
+  </header>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <!-- ===== Dashboard Page ===== -->
+    <div class="page active" id="page-dashboard">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">ダッシュボード</h1>
+          <p class="page-subtitle">求人サイトの状況を一覧で確認できます</p>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-primary" onclick="showPage('jobs'); document.getElementById('jobModal').classList.add('active');">
+            <span class="material-icons">add</span> 新規求人作成
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-icon blue"><span class="material-icons">work</span></div>
+          <div class="kpi-body">
+            <p class="kpi-value">16</p>
+            <p class="kpi-label">公開中の求人</p>
+          </div>
+          <span class="kpi-trend up"><span class="material-icons">trending_up</span> +3</span>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon green"><span class="material-icons">person_add</span></div>
+          <div class="kpi-body">
+            <p class="kpi-value">142</p>
+            <p class="kpi-label">今月の応募数</p>
+          </div>
+          <span class="kpi-trend up"><span class="material-icons">trending_up</span> +18%</span>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon orange"><span class="material-icons">schedule</span></div>
+          <div class="kpi-body">
+            <p class="kpi-value">23</p>
+            <p class="kpi-label">面接予定</p>
+          </div>
+          <span class="kpi-trend up"><span class="material-icons">trending_up</span> +5</span>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon purple"><span class="material-icons">check_circle</span></div>
+          <div class="kpi-body">
+            <p class="kpi-value">8</p>
+            <p class="kpi-label">今月の採用数</p>
+          </div>
+          <span class="kpi-trend down"><span class="material-icons">trending_down</span> -2</span>
+        </div>
+      </div>
+
+      <!-- Charts Row -->
+      <div class="charts-row">
+        <div class="chart-card wide">
+          <h3 class="card-title">月別応募数推移</h3>
+          <div class="chart-area" id="barChart"></div>
+        </div>
+        <div class="chart-card">
+          <h3 class="card-title">応募経路</h3>
+          <div class="chart-area" id="pieChart"></div>
+        </div>
+      </div>
+
+      <!-- Recent Activity -->
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">最近のアクティビティ</h3>
+          <a href="#" class="card-link" onclick="showPage('applicants')">すべて見る</a>
+        </div>
+        <div class="activity-list">
+          <div class="activity-item">
+            <div class="activity-dot green"></div>
+            <div class="activity-body">
+              <p><strong>田中太郎</strong>さんが<strong>一般事務スタッフ</strong>に応募しました</p>
+              <span class="activity-time">10分前</span>
+            </div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-dot blue"></div>
+            <div class="activity-body">
+              <p><strong>佐藤花子</strong>さんの面接が<strong>完了</strong>しました</p>
+              <span class="activity-time">1時間前</span>
+            </div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-dot orange"></div>
+            <div class="activity-body">
+              <p><strong>コールセンタースタッフ</strong>の求人が公開されました</p>
+              <span class="activity-time">3時間前</span>
+            </div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-dot purple"></div>
+            <div class="activity-body">
+              <p><strong>鈴木一郎</strong>さんの採用が<strong>決定</strong>しました</p>
+              <span class="activity-time">昨日</span>
+            </div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-dot green"></div>
+            <div class="activity-body">
+              <p><strong>山田美咲</strong>さんが<strong>倉庫内ピッキング</strong>に応募しました</p>
+              <span class="activity-time">昨日</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== Jobs Page ===== -->
+    <div class="page" id="page-jobs">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">求人管理</h1>
+          <p class="page-subtitle">求人の作成・編集・公開状況を管理します</p>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-primary" onclick="openJobModal()">
+            <span class="material-icons">add</span> 新規求人作成
+          </button>
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <div class="filters-bar">
+        <div class="search-input-wrap">
+          <span class="material-icons">search</span>
+          <input type="text" id="jobSearchInput" class="filter-input" placeholder="求人を検索...">
+        </div>
+        <select id="jobStatusFilter" class="filter-select">
+          <option value="">すべてのステータス</option>
+          <option value="公開中">公開中</option>
+          <option value="下書き">下書き</option>
+          <option value="終了">終了</option>
+        </select>
+      </div>
+
+      <!-- Jobs Table -->
+      <div class="table-card">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>求人タイトル</th>
+              <th>ステータス</th>
+              <th>雇用形態</th>
+              <th>勤務地</th>
+              <th>応募数</th>
+              <th>掲載日</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="jobsTableBody">
+            <!-- JS rendered -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ===== Applicants Page ===== -->
+    <div class="page" id="page-applicants">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">応募者管理</h1>
+          <p class="page-subtitle">応募者の選考ステータスを管理します</p>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-outline" onclick="exportCSV()">
+            <span class="material-icons">download</span> CSV出力
+          </button>
+        </div>
+      </div>
+
+      <!-- Pipeline View -->
+      <div class="pipeline">
+        <div class="pipeline-stage">
+          <div class="stage-header">
+            <span class="stage-dot new"></span>
+            <span class="stage-name">新規応募</span>
+            <span class="stage-count" id="countNew">0</span>
+          </div>
+          <div class="stage-cards" id="stageNew"></div>
+        </div>
+        <div class="pipeline-stage">
+          <div class="stage-header">
+            <span class="stage-dot screening"></span>
+            <span class="stage-name">書類選考</span>
+            <span class="stage-count" id="countScreening">0</span>
+          </div>
+          <div class="stage-cards" id="stageScreening"></div>
+        </div>
+        <div class="pipeline-stage">
+          <div class="stage-header">
+            <span class="stage-dot interview"></span>
+            <span class="stage-name">面接</span>
+            <span class="stage-count" id="countInterview">0</span>
+          </div>
+          <div class="stage-cards" id="stageInterview"></div>
+        </div>
+        <div class="pipeline-stage">
+          <div class="stage-header">
+            <span class="stage-dot offer"></span>
+            <span class="stage-name">内定</span>
+            <span class="stage-count" id="countOffer">0</span>
+          </div>
+          <div class="stage-cards" id="stageOffer"></div>
+        </div>
+        <div class="pipeline-stage">
+          <div class="stage-header">
+            <span class="stage-dot hired"></span>
+            <span class="stage-name">採用</span>
+            <span class="stage-count" id="countHired">0</span>
+          </div>
+          <div class="stage-cards" id="stageHired"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== Settings Page ===== -->
+    <div class="page" id="page-settings">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">設定</h1>
+          <p class="page-subtitle">サイトの基本設定を管理します</p>
+        </div>
+      </div>
+
+      <div class="settings-grid">
+        <div class="card">
+          <h3 class="card-title">会社情報</h3>
+          <div class="form-group-admin">
+            <label>会社名</label>
+            <input type="text" class="admin-input" value="サンプル株式会社">
+          </div>
+          <div class="form-group-admin">
+            <label>電話番号</label>
+            <input type="text" class="admin-input" value="0120-000-000">
+          </div>
+          <div class="form-group-admin">
+            <label>メールアドレス</label>
+            <input type="email" class="admin-input" value="info@samplestaff.co.jp">
+          </div>
+          <div class="form-group-admin">
+            <label>住所</label>
+            <input type="text" class="admin-input" value="東京都千代田区千代田1-1">
+          </div>
+          <button class="btn btn-primary" style="margin-top:16px;">保存</button>
+        </div>
+        <div class="card">
+          <h3 class="card-title">通知設定</h3>
+          <div class="toggle-row">
+            <div>
+              <p class="toggle-label">新規応募通知</p>
+              <p class="toggle-desc">応募があった際にメールで通知</p>
+            </div>
+            <label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+          </div>
+          <div class="toggle-row">
+            <div>
+              <p class="toggle-label">面接リマインド</p>
+              <p class="toggle-desc">面接の1日前にリマインドメール</p>
+            </div>
+            <label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+          </div>
+          <div class="toggle-row">
+            <div>
+              <p class="toggle-label">週次レポート</p>
+              <p class="toggle-desc">毎週月曜に集計レポートを送信</p>
+            </div>
+            <label class="toggle"><input type="checkbox"><span class="toggle-slider"></span></label>
+          </div>
+          <div class="toggle-row">
+            <div>
+              <p class="toggle-label">求人掲載期限通知</p>
+              <p class="toggle-desc">掲載期限の3日前に通知</p>
+            </div>
+            <label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Job Modal -->
+  <div class="modal-overlay" id="jobModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title">新規求人作成</h2>
+        <button class="modal-close" onclick="closeJobModal()">
+          <span class="material-icons">close</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="form-row">
+          <div class="form-group-admin full">
+            <label>求人タイトル <span class="required">*</span></label>
+            <input type="text" class="admin-input" id="modalJobTitle" placeholder="例: 一般事務スタッフ／土日祝休み">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group-admin">
+            <label>雇用形態 <span class="required">*</span></label>
+            <select class="admin-select" id="modalEmployment">
+              <option value="">選択してください</option>
+              <option>正社員</option>
+              <option>契約社員</option>
+              <option>派遣社員</option>
+              <option>紹介予定派遣</option>
+              <option>パート・アルバイト</option>
+              <option>業務委託</option>
+            </select>
+          </div>
+          <div class="form-group-admin">
+            <label>職種 <span class="required">*</span></label>
+            <select class="admin-select" id="modalJobType">
+              <option value="">選択してください</option>
+              <option>事務・オフィスワーク</option>
+              <option>営業</option>
+              <option>販売・接客</option>
+              <option>飲食</option>
+              <option>IT・エンジニア</option>
+              <option>製造・工場</option>
+              <option>物流・倉庫</option>
+              <option>医療・介護</option>
+              <option>コールセンター</option>
+              <option>その他</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group-admin">
+            <label>勤務地（都道府県） <span class="required">*</span></label>
+            <select class="admin-select" id="modalLocation">
+              <option value="">選択してください</option>
+              <option>東京都</option>
+              <option>神奈川県</option>
+              <option>埼玉県</option>
+              <option>千葉県</option>
+              <option>大阪府</option>
+              <option>愛知県</option>
+              <option>福岡県</option>
+            </select>
+          </div>
+          <div class="form-group-admin">
+            <label>勤務地（詳細）</label>
+            <input type="text" class="admin-input" id="modalArea" placeholder="例: 東京都新宿区西新宿1-1">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group-admin">
+            <label>給与 <span class="required">*</span></label>
+            <input type="text" class="admin-input" id="modalSalary" placeholder="例: 時給 1,500円〜1,700円">
+          </div>
+          <div class="form-group-admin">
+            <label>ステータス</label>
+            <select class="admin-select" id="modalStatus">
+              <option>下書き</option>
+              <option>公開中</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group-admin full">
+            <label>仕事内容</label>
+            <textarea class="admin-textarea" id="modalDescription" rows="4" placeholder="仕事内容の詳細を入力してください"></textarea>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group-admin full">
+            <label>特徴タグ（カンマ区切り）</label>
+            <input type="text" class="admin-input" id="modalTags" placeholder="例: 未経験OK, 土日祝休み, 駅チカ">
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeJobModal()">キャンセル</button>
+        <button class="btn btn-primary" onclick="saveJob()">
+          <span class="material-icons">save</span> 保存
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Applicant Detail Modal -->
+  <div class="modal-overlay" id="applicantModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title" id="applicantModalTitle">応募者詳細</h2>
+        <button class="modal-close" onclick="closeApplicantModal()">
+          <span class="material-icons">close</span>
+        </button>
+      </div>
+      <div class="modal-body" id="applicantModalBody">
+        <!-- JS rendered -->
+      </div>
+      <div class="modal-footer" id="applicantModalFooter">
+        <!-- JS rendered -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">
+    <span class="material-icons">check_circle</span>
+    <span id="toastMessage">保存しました</span>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

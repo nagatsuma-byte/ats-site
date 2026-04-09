@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>サンプル派遣会社 | 求人情報</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-text">SAMPLE<span class="logo-accent">STAFF</span></span>
+      </div>
+      <nav class="header-nav">
+        <a href="#jobs" class="nav-link">求人一覧</a>
+        <a href="#about" class="nav-link">会社概要</a>
+        <a href="#contact" class="nav-link">お問い合わせ</a>
+        <a href="admin.html" class="nav-link btn-contact">管理画面</a>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="メニュー">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Nav -->
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#jobs" class="mobile-nav-link">求人一覧</a>
+    <a href="#about" class="mobile-nav-link">会社概要</a>
+    <a href="#contact" class="mobile-nav-link">お問い合わせ</a>
+  </div>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="hero-sub">あなたの街の、いちばん詳しい派遣会社。</p>
+      <h1 class="hero-title">理想の<span class="text-accent">お仕事</span>、<br>ここで見つかる。</h1>
+      <p class="hero-desc">全国の厳選求人から、あなたにぴったりの仕事を探しましょう。</p>
+      <a href="#jobs" class="hero-btn">求人を探す <span class="material-icons">arrow_downward</span></a>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="stats-bar">
+    <div class="stats-inner">
+      <div class="stat-item">
+        <span class="stat-number" data-target="1250">0</span><span class="stat-unit">件+</span>
+        <span class="stat-label">取扱求人数</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number" data-target="98">0</span><span class="stat-unit">%</span>
+        <span class="stat-label">満足度</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number" data-target="47">0</span><span class="stat-unit">都道府県</span>
+        <span class="stat-label">対応エリア</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number" data-target="15">0</span><span class="stat-unit">年</span>
+        <span class="stat-label">実績</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Search Section -->
+  <section class="search-section" id="jobs">
+    <div class="container">
+      <h2 class="section-title">求人を探す</h2>
+      <p class="section-sub">条件を指定して、あなたに合ったお仕事を見つけましょう。</p>
+
+      <div class="search-box">
+        <div class="search-toggle" id="searchToggle">
+          <span class="material-icons">search</span>
+          <span>条件を指定して検索</span>
+          <span class="material-icons toggle-icon">expand_more</span>
+        </div>
+
+        <div class="search-form" id="searchForm">
+          <div class="form-grid">
+            <!-- 勤務地 -->
+            <div class="form-group">
+              <label class="form-label"><span class="material-icons">location_on</span> 勤務地</label>
+              <select id="locationSelect" class="form-select">
+                <option value="">都道府県を選択</option>
+                <option value="北海道">北海道</option>
+                <option value="青森県">青森県</option>
+                <option value="岩手県">岩手県</option>
+                <option value="宮城県">宮城県</option>
+                <option value="秋田県">秋田県</option>
+                <option value="山形県">山形県</option>
+                <option value="福島県">福島県</option>
+                <option value="茨城県">茨城県</option>
+                <option value="栃木県">栃木県</option>
+                <option value="群馬県">群馬県</option>
+                <option value="埼玉県">埼玉県</option>
+                <option value="千葉県">千葉県</option>
+                <option value="東京都">東京都</option>
+                <option value="神奈川県">神奈川県</option>
+                <option value="新潟県">新潟県</option>
+                <option value="富山県">富山県</option>
+                <option value="石川県">石川県</option>
+                <option value="福井県">福井県</option>
+                <option value="山梨県">山梨県</option>
+                <option value="長野県">長野県</option>
+                <option value="岐阜県">岐阜県</option>
+                <option value="静岡県">静岡県</option>
+                <option value="愛知県">愛知県</option>
+                <option value="三重県">三重県</option>
+                <option value="滋賀県">滋賀県</option>
+                <option value="京都府">京都府</option>
+                <option value="大阪府">大阪府</option>
+                <option value="兵庫県">兵庫県</option>
+                <option value="奈良県">奈良県</option>
+                <option value="和歌山県">和歌山県</option>
+                <option value="鳥取県">鳥取県</option>
+                <option value="島根県">島根県</option>
+                <option value="岡山県">岡山県</option>
+                <option value="広島県">広島県</option>
+                <option value="山口県">山口県</option>
+                <option value="徳島県">徳島県</option>
+                <option value="香川県">香川県</option>
+                <option value="愛媛県">愛媛県</option>
+                <option value="高知県">高知県</option>
+                <option value="福岡県">福岡県</option>
+                <option value="佐賀県">佐賀県</option>
+                <option value="長崎県">長崎県</option>
+                <option value="熊本県">熊本県</option>
+                <option value="大分県">大分県</option>
+                <option value="宮崎県">宮崎県</option>
+                <option value="鹿児島県">鹿児島県</option>
+                <option value="沖縄県">沖縄県</option>
+              </select>
+            </div>
+
+            <!-- 雇用形態 -->
+            <div class="form-group">
+              <label class="form-label"><span class="material-icons">badge</span> 雇用形態</label>
+              <select id="employmentSelect" class="form-select">
+                <option value="">すべて</option>
+                <option value="正社員">正社員</option>
+                <option value="契約社員">契約社員</option>
+                <option value="派遣社員">派遣社員</option>
+                <option value="紹介予定派遣">紹介予定派遣</option>
+                <option value="パート・アルバイト">パート・アルバイト</option>
+                <option value="業務委託">業務委託</option>
+              </select>
+            </div>
+
+            <!-- 職種 -->
+            <div class="form-group">
+              <label class="form-label"><span class="material-icons">work</span> 職種</label>
+              <select id="jobTypeSelect" class="form-select">
+                <option value="">すべて</option>
+                <option value="事務・オフィスワーク">事務・オフィスワーク</option>
+                <option value="営業">営業</option>
+                <option value="販売・接客">販売・接客</option>
+                <option value="飲食">飲食</option>
+                <option value="IT・エンジニア">IT・エンジニア</option>
+                <option value="製造・工場">製造・工場</option>
+                <option value="物流・倉庫">物流・倉庫</option>
+                <option value="医療・介護">医療・介護</option>
+                <option value="教育・保育">教育・保育</option>
+                <option value="建設・土木">建設・土木</option>
+                <option value="ドライバー">ドライバー</option>
+                <option value="清掃・ビルメンテナンス">清掃・ビルメンテナンス</option>
+                <option value="コールセンター">コールセンター</option>
+                <option value="クリエイティブ">クリエイティブ</option>
+                <option value="その他">その他</option>
+              </select>
+            </div>
+
+            <!-- フリーワード -->
+            <div class="form-group">
+              <label class="form-label"><span class="material-icons">edit</span> フリーワード</label>
+              <input type="text" id="keywordInput" class="form-input" placeholder="キーワードを入力">
+            </div>
+          </div>
+
+          <div class="search-actions">
+            <button class="btn-reset" id="btnReset">
+              <span class="material-icons">refresh</span> リセット
+            </button>
+            <button class="btn-search" id="btnSearch">
+              <span class="material-icons">search</span> この条件で検索
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Job Listings -->
+  <section class="jobs-section">
+    <div class="container">
+      <div class="jobs-header">
+        <p class="jobs-count"><span id="jobCount">0</span>件の求人が見つかりました</p>
+        <div class="jobs-sort">
+          <select id="sortSelect" class="form-select sort-select">
+            <option value="new">新着順</option>
+            <option value="salary-high">給与高い順</option>
+            <option value="salary-low">給与低い順</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="jobs-list" id="jobsList">
+        <!-- JS rendered -->
+      </div>
+
+      <div class="jobs-more" id="jobsMore" style="display:none;">
+        <button class="btn-more" id="btnMore">
+          さらに表示する <span class="material-icons">expand_more</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="about-section" id="about">
+    <div class="container">
+      <h2 class="section-title">選ばれる理由</h2>
+      <p class="section-sub">SAMPLESTAFFが多くの求職者様に選ばれる理由をご紹介します。</p>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon"><span class="material-icons">handshake</span></div>
+          <h3 class="feature-title">専任担当制</h3>
+          <p class="feature-desc">経験豊富なコーディネーターが、あなた専任でお仕事探しをサポートします。</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><span class="material-icons">speed</span></div>
+          <h3 class="feature-title">スピード対応</h3>
+          <p class="feature-desc">ご登録から最短即日でお仕事のご紹介が可能。スピーディーな対応が自慢です。</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><span class="material-icons">workspace_premium</span></div>
+          <h3 class="feature-title">充実の福利厚生</h3>
+          <p class="feature-desc">社会保険完備、有給休暇、各種研修制度など、安心して働ける環境をご用意。</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><span class="material-icons">trending_up</span></div>
+          <h3 class="feature-title">キャリアアップ支援</h3>
+          <p class="feature-desc">スキルアップ研修や資格取得支援で、あなたのキャリアアップを全面バックアップ。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section" id="contact">
+    <div class="container">
+      <div class="cta-box">
+        <h2 class="cta-title">まずはお気軽にご相談ください</h2>
+        <p class="cta-desc">経験豊富なスタッフが、あなたのご希望に合ったお仕事をご紹介いたします。</p>
+        <div class="cta-buttons">
+          <a href="tel:0120-000-000" class="cta-btn cta-btn-phone">
+            <span class="material-icons">phone</span> 0120-000-000
+          </a>
+          <a href="#" class="cta-btn cta-btn-web">
+            <span class="material-icons">mail</span> Webでお問い合わせ
+          </a>
+        </div>
+        <p class="cta-note">受付時間：平日 9:00〜18:00</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <span class="logo-text">SAMPLE<span class="logo-accent">STAFF</span></span>
+          <p class="footer-company">サンプル株式会社</p>
+          <p class="footer-address">〒100-0001 東京都千代田区千代田1-1</p>
+        </div>
+        <div class="footer-links">
+          <a href="#">会社概要</a>
+          <a href="#">プライバシーポリシー</a>
+          <a href="#">利用規約</a>
+          <a href="#">お問い合わせ</a>
+        </div>
+      </div>
+      <p class="footer-copy">&copy; 2026 SAMPLESTAFF Inc. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
